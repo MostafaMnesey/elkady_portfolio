@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ebrahim Elkady - SOC Analyst & Network Security Specialist</title>
+  <meta name="description" content="SOC Analyst & Network Security Specialist. Threat detection, incident response, network defense. CCNA, Security+, Malware Analysis.">
+  <meta name="theme-color" content="#1e40af">
+  <meta property="og:title" content="Ebrahim Elkady - SOC Analyst & Network Security Specialist">
+  <meta property="og:description" content="Threat detection, incident response, network defense. CCNA, Security+, Malware Analysis.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="188.jpg">
+  <meta property="og:url" content="/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* CSS Variables for consistent theming */
+    :root {
+      --primary: #3b82f6; /* Light blue */
+      --secondary: #a78bfa; /* Soft violet */
+      --accent: #60a5fa; /* Sky blue */
+      --light: #ffffff; /* Brighter base */
+      --dark: #0f172a;
+      --text: #475569; /* Softer slate */
+      --success: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --card-bg: #ffffff;
+      --section-padding: 3rem 1.5rem;
+      --card-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      --transition: all 0.3s ease;
+    }
+
+    /* Dark theme variables */
+    [data-theme="dark"] {
+      --light: #0b1220;
+      --dark: #e5e7eb;
+      --text: #cbd5e1;
+      --card-bg: #0f172a;
+      --card-shadow: 0 6px 16px rgba(0,0,0,0.4);
+    }
+    
+    /* Base Styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    
+    /* Header & Navigation */
+    header {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1rem 1.5rem;
+      background: rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      backdrop-filter: blur(10px);
+    }
+
+    [data-theme="dark"] header {
+      background: rgba(15, 23, 42, 0.85);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+    }
+    
+    header .logo {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      font-size: 1.5rem;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+    }
+    
+    header .logo:hover {
+      transform: scale(1.1);
+    }
+    
+    /* Desktop Navigation */
+    .desktop-nav {
+      display: flex;
+      gap: 1.5rem;
+    }
+    
+    .desktop-nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      position: relative;
+      transition: var(--transition);
+      padding: 0.5rem 0;
+    }
+    
+    .desktop-nav a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: var(--transition);
+    }
+    
+    .desktop-nav a:hover {
+      color: var(--primary);
+    }
+    
+    .desktop-nav a:hover::after {
+      width: 100%;
+    }
+    
+    /* Mobile Navigation */
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--dark);
+      cursor: pointer;
+      z-index: 1001;
+    }
+
+    .theme-toggle {
+      background: none;
+      border: 2px solid rgba(30,64,175,0.25);
+      color: var(--dark);
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+      margin-left: 12px;
+    }
+
+    .theme-toggle:hover {
+      background: rgba(30, 64, 175, 0.1);
+      color: var(--primary);
+    }
+    
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(255, 255, 255, 0.98);
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 2rem;
+      z-index: 999;
+      backdrop-filter: blur(10px);
+    }
+    
+    .mobile-nav.active {
+      display: flex;
+    }
+    
+    .mobile-nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 600;
+      font-size: 1.2rem;
+      transition: var(--transition);
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      width: 80%;
+      text-align: center;
+    }
+    
+    .mobile-nav a:hover {
+      background: rgba(30, 64, 175, 0.1);
+      color: var(--primary);
+    }
+    
+    .close-btn {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      color: var(--dark);
+      cursor: pointer;
+    }
+    
+    /* Main Content */
+    main {
+      margin-top: 70px;
+    }
+    
+    /* Intro Section */
+    .intro {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--section-padding);
+      background: linear-gradient(135deg, #eef6ff 0%, #fafcff 100%);
+      min-height: 85vh;
+      position: relative;
+      overflow: hidden;
+    }
+
+    [data-theme="dark"] .intro {
+      background: linear-gradient(135deg, #0b1220 0%, #0f172a 100%);
+    }
+    
+    .intro .text {
+      max-width: 60%;
+    }
+    
+    .intro h1 {
+      font-size: 2.5rem;
+      color: var(--dark);
+      margin-bottom: 1.5rem;
+      line-height: 1.2;
+    }
+
+    .intro h1 .gradient-text {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    
+    .intro p {
+      margin-bottom: 1.5rem;
+      font-size: 1.1rem;
+    }
+    
+    .intro strong {
+      color: var(--primary);
+    }
+    
+    .intro .btn,
+    .intro .btn-outline {
+      margin-right: 15px;
+      margin-bottom: 10px;
+      padding: 12px 25px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: var(--transition);
+      display: inline-block;
+      text-align: center;
+    }
+
+ 
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      border: 1px solid #dbeafe;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem 1.2rem;
+      margin: 1rem 0 1.5rem 0;
+      list-style: none;
+      padding-left: 0;
+    }
+    .highlights li {
+      position: relative;
+      padding-left: 1.4rem;
+      color: var(--text);
+    }
+    .highlights li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.35rem;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      box-shadow: 0 0 0 3px #eaf2ff;
+    }
+
+    .stats {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .stat {
+      background: var(--card-bg);
+      box-shadow: var(--card-shadow);
+      border-radius: 12px;
+      padding: 0.8rem 1rem;
+      min-width: 140px;
+    }
+    .stat .value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: block;
+      line-height: 1.1;
+    }
+    .stat .label {
+      font-size: 0.85rem;
+      color: var(--text);
+    }
+
+    .hero-blob {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      filter: blur(60px);
+      opacity: 0.25;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-blob.blob1 {
+      background: radial-gradient(circle at 30% 30%, var(--secondary), transparent 60%);
+      top: -80px;
+      left: -120px;
+    }
+    .hero-blob.blob2 {
+      background: radial-gradient(circle at 70% 70%, var(--accent), transparent 60%);
+      bottom: -100px;
+      right: -140px;
+    }
+    
+    .intro .btn {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
+    }
+    
+    .intro .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(79, 70, 229, 0.6);
+    }
+    
+    .intro .btn-outline {
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      background: transparent;
+    }
+    
+    .intro .btn-outline:hover {
+      background: rgba(30, 64, 175, 0.1);
+      transform: translateY(-3px);
+    }
+    
+    .image img {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 4px solid #bfdbfe;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+      object-fit: cover;
+    }
+    
+    .image img:hover {
+      transform: scale(1.05);
+    }
+    
+    /* Sections */
+    section {
+      padding: var(--section-padding);
+    }
+    
+    h2 {
+      color: var(--primary);
+      margin-bottom: 2rem;
+      position: relative;
+      display: inline-block;
+      font-size: 2rem;
+    }
+    
+    h2::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 100%;
+      height: 4px;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      border-radius: 2px;
+    }
+    
+    /* Grid Layout */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    
+    /* Cards */
+    .card {
+      background: var(--card-bg);
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: var(--card-shadow);
+      transition: var(--transition);
+      text-align: center;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+    }
+    
+    .card img {
+      width: 100%;
+      max-width: 300px;
+      border-radius: 8px;
+      margin-bottom: 1rem;
+      border: 2px solid #e5e7eb;
+      transition: var(--transition);
+    }
+    
+    .card img:hover {
+      transform: scale(1.03);
+    }
+    
+    .card h3 {
+      margin: 1rem 0;
+      color: var(--dark);
+    }
+    
+    /* Skills Section */
+    #skills .skill-card {
+      text-align: left;
+      padding: 1.5rem;
+    }
+    
+    #skills h3 {
+      margin-bottom: 1rem;
+      color: var(--dark);
+    }
+    
+    #skills ul {
+      list-style: none;
+      padding: 0;
+    }
+    
+    #skills ul li {
+      margin: 0.5rem 0;
+      padding-left: 1.5rem;
+      position: relative;
+    }
+    
+    #skills ul li::before {
+      content: "✔";
+      position: absolute;
+      left: 0;
+      color: var(--primary);
+      font-weight: bold;
+    }
+    
+    /* Skills cards with different colors */
+    .skill-card.tech {
+      background: #edf5ff; /* pale blue */
+      border-left: 4px solid #93c5fd;
+    }
+    
+    .skill-card.soft {
+      background: #fdf2fa; /* pale pink */
+      border-left: 4px solid #f9a8d4;
+    }
+    
+    .skill-card.lang {
+      background: #ecfdf5; /* pale mint */
+      border-left: 4px solid #6ee7b7;
+    }
+
+    /* Dark mode for skills section */
+    [data-theme="dark"] #skills .skill-card {
+      background: #0f172a;
+    }
+    
+    /* Contact Section - Updated for stacked layout */
+    .contact-card {
+      text-align: left;
+      background: linear-gradient(135deg, #f7fbff 0%, #eef6ff 100%);
+    }
+    
+    .contact-card h2 {
+      margin-bottom: 1.5rem;
+    }
+
+    [data-theme="dark"] .contact-card {
+      background: linear-gradient(135deg, #0b1220 0%, #0f172a 100%);
+    }
+    [data-theme="dark"] .contact-stacked p {
+      background: #0b1220;
+      color: #e5e7eb;
+    }
+    [data-theme="dark"] .contact-stacked p strong {
+      color: #ffffff;
+    }
+    [data-theme="dark"] .contact-card a {
+      color: #93c5fd;
+    }
+    [data-theme="dark"] .contact-card a:hover {
+      color: #c084fc;
+      text-decoration: underline;
+    }
+    
+    .contact-stacked {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+    
+    .contact-stacked p {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0.8rem 1rem;
+      background: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      transition: var(--transition);
+    }
+    
+    .contact-stacked p:hover {
+      transform: translateX(5px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      border-radius: 50%;
+      font-size: 1.1rem;
+    }
+    
+    .contact-card a {
+      color: var(--primary);
+      font-weight: 600;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+    
+    .contact-card a:hover {
+      color: var(--secondary);
+      text-decoration: underline;
+    }
+    
+    /* Animations */
+    .fade-in {
+      animation: fadeIn 1s ease forwards;
+      opacity: 0;
+    }
+    
+    .slide-up {
+      animation: slideUp 1s ease forwards;
+      opacity: 0;
+    }
+    
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+    
+    @keyframes slideUp {
+      from { transform: translateY(40px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Back to top */
+    #backToTop {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      box-shadow: var(--card-shadow);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1002;
+    }
+
+    #backToTop.show {
+      display: flex;
+    }
+    
+    /* Responsive Design */
+    
+    /* Tablets */
+    @media (max-width: 992px) {
+      .intro h1 {
+        font-size: 2.2rem;
+      }
+      
+      .intro .text {
+        max-width: 55%;
+      }
+      
+      .image img {
+        width: 240px;
+        height: 240px;
+      }
+    }
+    
+    /* Small Tablets & Large Phones */
+    @media (max-width: 768px) {
+      :root {
+        --section-padding: 2.5rem 1.5rem;
+      }
+      
+      .intro {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem 1.5rem;
+        min-height: auto;
+      }
+      
+      .intro .text {
+        max-width: 100%;
+        margin-bottom: 2rem;
+      }
+      
+      .intro h1 {
+        font-size: 2rem;
+      }
+      
+      .intro .btn,
+      .intro .btn-outline {
+        width: 100%;
+        margin: 8px 0;
+      }
+      
+      .image img {
+        width: 220px;
+        height: 220px;
+      }
+      
+      h2 {
+        font-size: 1.8rem;
+      }
+      
+      .desktop-nav {
+        display: none;
+      }
+      
+      .mobile-menu-btn {
+        display: block;
+      }
+      
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .contact-stacked p {
+        padding: 0.8rem;
+      }
+    }
+    
+    /* Mobile Phones */
+    @media (max-width: 576px) {
+      :root {
+        --section-padding: 2rem 1rem;
+      }
+      
+      header {
+        padding: 1rem;
+      }
+      
+      .intro h1 {
+        font-size: 1.8rem;
+      }
+      
+      .intro p {
+        font-size: 1rem;
+      }
+      
+      .image img {
+        width: 200px;
+        height: 200px;
+      }
+      
+      h2 {
+        font-size: 1.6rem;
+      }
+      
+      .card {
+        padding: 1.2rem;
+      }
+      
+      .contact-stacked p {
+        flex-direction: column;
+        text-align: center;
+        gap: 8px;
+      }
+      
+      .contact-icon {
+        align-self: center;
+      }
+    }
+    
+    /* Small Mobile Phones */
+    @media (max-width: 400px) {
+      .intro h1 {
+        font-size: 1.6rem;
+      }
+      
+      .image img {
+        width: 180px;
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header fade-in">
+    
+    
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav">
+      <a href="#education">Education</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="Ebrahim-Yasser-Elkady.pdf" download>Download CV</a>
+    </nav>
+    
+    <!-- Mobile Menu Button -->
+    <div>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-controls="mobileNav" aria-expanded="false">
+      <i class="fas fa-bars"></i>
+      </button>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <i class="fas fa-moon"></i>
+      </button>
+    </div>
+    
+    <!-- Mobile Navigation -->
+    <nav class="mobile-nav" id="mobileNav" aria-hidden="true">
+      <button class="close-btn" id="closeBtn">
+        <i class="fas fa-times"></i>
+      </button>
+      <a href="#education">Education</a>
+      <a href="#certifications">Certifications</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+      <a href="Ebrahim-Yasser-Elkady.pdf" download>Download CV</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Intro Section -->
+    <section class="intro slide-up">
+      <span class="hero-blob blob1" aria-hidden="true"></span>
+      <span class="hero-blob blob2" aria-hidden="true"></span>
+      <div class="text">
+        <div class="kicker"><i class="fas fa-shield-alt"></i> Cyber Defense & Network Security</div>
+        <h1><span class="gradient-text">SOC Analyst</span> & Network Security Specialist</h1>
+        <p>
+          I am <strong>Ebrahim Elkady</strong>, a SOC Analyst & Network Security Specialist with hands-on experience in <strong>threat detection, incident response, and network defense</strong>.
+          Certified in <strong>CCNA, Security+, and Malware Analysis</strong>, skilled in <strong>Wireshark, Splunk, Burp Suite, Python, and PowerShell</strong>.
+          I bring an analytical mindset, problem-solving skills, and teamwork to deliver effective cybersecurity solutions.
+        </p>
+        <p>Currently completing Bachelor's degree in Computers and Information at Menofia University (2021–2025).</p>
+     
+        <div class="stats">
+          <div class="stat">
+            <span class="value">15+ Labs</span>
+            <span class="label">Web & Network Security</span>
+          </div>
+          <div class="stat">
+            <span class="value">5+ Tools</span>
+            <span class="label">Splunk, Wireshark, Burp, Nmap, Metasploit</span>
+          </div>
+          <div class="stat">
+            <span class="value">3+ Certs</span>
+            <span class="label">CCNA, Security+, ECIR</span>
+          </div>
+        </div>
+        <div class="button-group">
+          <a href="#certifications" class="btn">View Certifications</a>
+        
+    
+          <a href="#contact" class="btn-outline">Contact Me</a>
+        </div>
+      </div>
+      <div class="image">
+        <img src="WhatsApp Image 2025-10-03 at 14.08.49_ea7deac6.jpg" alt="Ebrahim Elkady - SOC Analyst" decoding="async" />
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education" class="card fade-in">
+      <h2>Education</h2>
+      <h3>Faculty of Computers and Information</h3>
+      <p>Bachelor's degree focused on Network Security and Cyber Operations.</p>
+      <p><strong>Menofia University (2021–2025)</strong></p>
+    </section>
+
+    <!-- Certifications -->
+    <section id="certifications" class="fade-in">
+      <h2>Certifications</h2>
+      <div class="grid">
+        <div class="card">
+          <a href="images/ccna.png" target="_blank" rel="noopener noreferrer">
+            <img src="images/ccna.png" alt="CCNA Certificate" loading="lazy" decoding="async">
+          </a>
+          <p>CCNA - NTI</p>
+        </div>
+        <div class="card">
+          <a href="images/sec+.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="images/sec+.jpg" alt="Security+ Certificate" loading="lazy" decoding="async">
+          </a>
+          <p>CompTIA Security+ SY0-601 - NetRiders Academy (2024)</p>
+        </div>
+        <div class="card">
+          <a href="images/cyber ops.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="images/cyber ops.jpg" alt="Network Security Certificate" loading="lazy" decoding="async">
+          </a>
+          <p>Network Security and Cyber Operation - NTI</p>
+        </div>
+        <div class="card">
+          <a href="images/ecir.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="images/ecir.jpg" alt="ECIR Certificate" loading="lazy" decoding="async">
+          </a>
+          <p>ECIR - NetRiders Academy (2024)</p>
+        </div>
+        <div class="card">
+          <a href="images/hcia.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="images/hcia.jpg" alt="HCIA Certificate" loading="lazy" decoding="async">
+          </a>
+          <p>HCIA - NTI (2024)</p>
+        </div>
+        <div class="card">
+          <a href="images/Cybersecurity.png" target="_blank" rel="noopener noreferrer">
+            <img src="images/Cybersecurity.png" alt="Cybersecurity Certificate" loading="lazy" decoding="async">
+          </a>
+          <p>Cybersecurity - CIco (2024)</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="fade-in">
+      <h2>Projects</h2>
+      <div class="grid">
+        <div class="card">
+          <img src="images/15.png" alt="Enterprise Secure Network Design" loading="lazy" decoding="async">
+          <h3>Enterprise Secure Network Design</h3>
+          <p>This network provides a robust infrastructure for communication between devices, allowing for smooth and fast communication between devices, printers, phones, servers and departments.</p>
+          <a href="https://www.linkedin.com/posts/ebrahim-elkady-aa992a29a_it-network-networksecurity-activity-7260341410992648193-cKTE?utm_source=share&utm_medium=member_desktop&rcm=ACoAAEhld6EBTPMXelRGZEt0UCndsVUkNzAdNjw" 
+             target="_blank" rel="noopener noreferrer"
+             class="btn">
+             View Project
+          </a>
+        </div>
+        <div class="card">
+          <img src="images/PORTSW.png" alt="Web Security Labs(Port Swigger)" loading="lazy" decoding="async">
+          <h3>Web Security Labs</h3>
+          <p>This report summarizes nine security labs covering common web vulnerabilities. The exercises include XSS (Reflected, Stored, and DOM), SQL Injection (data retrieval, login bypass, Oracle queries), Access Control flaws, Business Logic bypass, and Path Traversal.</p>
+          <a href="project/Labs_Summary_Detailed.docx" class="btn">View Details</a>
+        </div>
+        <div class="card">
+          <img src="images/net1.png" alt="Wireless Network Design" loading="lazy" decoding="async">
+          <h3>Wireless Network Design</h3>
+          <p>Hybrid Wireless Network Design with Cisco Packet Tracer using WLC, LAPs, and Standalone Router.</p>
+          <a href="project/Wireless_Network_Design_Project.docx" class="btn">View Details</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills" class="fade-in">
+      <h2>Skills</h2>
+      <div class="grid">
+        <div class="card skill-card tech">
+          <h3>Technical Skills</h3>
+          <ul>
+            <li>Cisco Routers/Switches, VPN, Firewalls, WLAN Security</li>
+            <li>Burp Suite, Splunk, Wireshark, Incident Response</li>
+            <li>eNSP, Packet Tracer, Kali Linux, Metasploit, Nmap</li>
+            <li>Python, Bash, PowerShell</li>
+          </ul>
+        </div>
+        <div class="card skill-card soft">
+          <h3>Soft Skills</h3>
+          <ul>
+            <li>Problem Solving</li>
+            <li>Analytical Thinking</li>
+            <li>Teamwork & Communication</li>
+            <li>Adaptability, Leadership</li>
+          </ul>
+        </div>
+        <div class="card skill-card lang">
+          <h3>Languages</h3>
+          <ul>
+            <li>Arabic - Native</li>
+            <li>English - B1 Professional</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact - Updated with stacked layout -->
+    <section id="contact" class="card fade-in contact-card">
+      <h2>Contact</h2>
+      <div class="contact-stacked">
+        <p>
+          <span class="contact-icon"><i class="fas fa-map-marker-alt"></i></span>
+          <span><strong>Location:</strong> Cairo ,Egypt</span>
+        </p>
+        <p>
+          <span class="contact-icon"><i class="fas fa-envelope"></i></span>
+          <span><strong>Email:</strong> <a href="mailto:elkadyhima58@gmail.com">elkadyhima58@gmail.com</a></span>
+        </p>
+        <p>
+          <span class="contact-icon"><i class="fas fa-phone"></i></span>
+          <span><strong>Phone:</strong> 01068381610</span>
+        </p>
+        <p>
+          <span class="contact-icon"><i class="fab fa-github"></i></span>
+          <span><strong>GitHub:</strong> <a href="https://github.com/elkady77" target="_blank">github.com/elkady77</a></span>
+        </p>
+        <p>
+          <span class="contact-icon"><i class="fab fa-linkedin"></i></span>
+          <span><strong>LinkedIn:</strong> <a href="https://linkedin.com/in/ebrahim-elkady-aa992a29a" target="_blank">linkedin.com/in/ebrahim-elkady</a></span>
+        </p>
+        <p>
+          <span class="contact-icon"><i class="fas fa-file-download"></i></span>
+          <span><strong>CV:</strong> <a href="Ebrahim-Yasser-Elkady.pdf" download>Download CV</a></span>
+        </p>
+      </div>
+    </section>
+  </main>
+  <button id="backToTop" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+  <script>
+    // Theme initialization
+    (function initTheme() {
+      const stored = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = stored || (prefersDark ? 'dark' : 'light');
+      if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    })();
+
+    // Mobile menu functionality
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileNav = document.getElementById('mobileNav');
+    const closeBtn = document.getElementById('closeBtn');
+    const themeToggle = document.getElementById('themeToggle');
+    const backToTop = document.getElementById('backToTop');
+    
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileNav.classList.add('active');
+      mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      mobileNav.setAttribute('aria-hidden', 'false');
+    });
+    
+    closeBtn.addEventListener('click', () => {
+      mobileNav.classList.remove('active');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      mobileNav.setAttribute('aria-hidden', 'true');
+    });
+    
+    // Close mobile menu when clicking on a link
+    const mobileLinks = mobileNav.querySelectorAll('a');
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileNav.classList.remove('active');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileNav.setAttribute('aria-hidden', 'true');
+      });
+    });
+    
+    // Theme toggle
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      if (isDark) {
+        document.documentElement.removeAttribute('data-theme');
+        localStorage.setItem('theme', 'light');
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+      } else {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('theme', 'dark');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+      }
+    });
+
+    // Back to top behavior
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 400) {
+        backToTop.classList.add('show');
+      } else {
+        backToTop.classList.remove('show');
+      }
+    });
+    backToTop.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    
+    // Add animation on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.style.animation = 'fadeIn 1s ease forwards';
+        }
+      });
+    }, observerOptions);
+    
+    // Observe all sections with fade-in class
+    document.querySelectorAll('.fade-in').forEach(section => {
+      observer.observe(section);
+    });
+  </script>
+</body>
+</html>
